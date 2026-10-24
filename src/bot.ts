@@ -26,7 +26,6 @@ const rest = new REST({ version: "10" }).setToken(token);
 const gateway = new WebSocketManager({
     token,
     intents: GatewayIntentBits.Guilds | GatewayIntentBits.GuildMessages | GatewayIntentBits.MessageContent | GatewayIntentBits.GuildMembers | GatewayIntentBits.GuildVoiceStates,
-    fetchGatewayInformation: () => rest.get(Routes.gatewayBot()) as Promise<RESTGetAPIGatewayBotResult>,
     shardCount: null,
 });
 
@@ -66,4 +65,4 @@ for (const feature of features) {
 }
 
 
-gateway.connect();
+gateway.connect({ gatewayInformation: await rest.get(Routes.gatewayBot()) as RESTGetAPIGatewayBotResult });
