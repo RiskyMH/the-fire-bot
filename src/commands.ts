@@ -71,6 +71,12 @@ export const commands = [
         contexts: [InteractionContextType.Guild],
     },
     {
+        name: "Compare Timezone",
+        type: ApplicationCommandType.User,
+        integration_types: [ApplicationIntegrationType.GuildInstall],
+        contexts: [InteractionContextType.Guild],
+    },
+    {
         name: "updating-timezone-message",
         description: "Create a updating message showing the current time in all users' timezones (only one per server)",
         type: ApplicationCommandType.ChatInput,
